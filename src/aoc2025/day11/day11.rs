@@ -61,8 +61,7 @@ fn dp2<'a>(
     sum
 }
 
-fn part1() {
-    let input = include_str!("input.txt");
+pub fn part1(input: &str) -> String {
     let mut graph: HashMap<&str, Vec<&str>> = HashMap::new();
     for line in input.lines() {
         let (node, next) = line.split_once(':').unwrap();
@@ -71,14 +70,10 @@ fn part1() {
         graph.insert(node, next);
     }
     let mut seen = HashMap::new();
-    println!(
-        "(Part 1) Number of paths to output: {}",
-        dp("you", &mut seen, &graph)
-    );
+    dp("you", &mut seen, &graph).to_string()
 }
 
-fn part2() {
-    let input = include_str!("input.txt");
+pub fn part2(input: &str) -> String {
     let mut graph: HashMap<&str, Vec<&str>> = HashMap::new();
     for line in input.lines() {
         let (node, next) = line.split_once(':').unwrap();
@@ -88,15 +83,51 @@ fn part2() {
     }
     let mut seen: HashMap<(&str, bool, bool), u64> = HashMap::new();
 
-    println!(
-        "(Part 2) FFT and DAC paths: {}",
-        dp2("svr", true, true, &mut seen, &graph)
-    );
+    dp2("svr", true, true, &mut seen, &graph).to_string()
 }
 
 pub fn day11() {
     println!("---- DAY 11 ----");
-    part1();
-    part2();
+    crate::run(include_str!("input.txt"), &[part1, part2]);
     println!("");
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const EXAMPLE: &str = "aaa: you hhh
+you: bbb ccc
+bbb: ddd eee
+ccc: ddd eee fff
+ddd: ggg
+eee: out
+fff: out
+ggg: out
+hhh: ccc fff iii
+iii: out";
+
+    const EXAMPLE2: &str = "svr: aaa bbb
+aaa: fft
+fft: ccc
+bbb: tty
+tty: ccc
+ccc: ddd eee
+ddd: hub
+hub: fff
+eee: dac
+dac: fff
+fff: ggg hhh
+ggg: out
+hhh: out";
+
+    #[test]
+    fn part1_example() {
+        assert_eq!(part1(EXAMPLE), "5");
+    }
+
+    #[test]
+    fn part2_example() {
+        assert_eq!(part2(EXAMPLE2), "2");
+    }
 }

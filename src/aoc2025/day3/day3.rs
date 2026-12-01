@@ -1,7 +1,7 @@
 use std::cmp::max;
 
-fn part1() {
-    let input = include_str!("input.txt").split("\n");
+pub fn part1(input: &str) -> String {
+    let input = input.split("\n");
     let mut sum = 0;
     for line in input {
         let mut max_line_jolts = 0;
@@ -18,11 +18,11 @@ fn part1() {
         sum += max_line_jolts;
     }
 
-    println!("(Part 1) Total output joltage: {}", sum);
+    sum.to_string()
 }
 
-fn part2() {
-    let input = include_str!("input.txt").split("\n");
+pub fn part2(input: &str) -> String {
+    let input = input.split("\n");
     let mut sum = 0;
     for line in input {
         let digits: Vec<u64> = line
@@ -48,12 +48,31 @@ fn part2() {
         }
         sum += dp[dp.len() - 1][dp[0].len() - 1];
     }
-    println!("(Part 2) Total output joltage: {}", sum);
+    sum.to_string()
 }
 
 pub fn day3() {
     println!("---- DAY 3 ----");
-    part1();
-    part2();
-    println!("")
+    crate::run(include_str!("input.txt"), &[part1, part2]);
+    println!("");
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const EXAMPLE: &str = "987654321111111
+811111111111119
+234234234234278
+818181911112111";
+
+    #[test]
+    fn part1_example() {
+        assert_eq!(part1(EXAMPLE), "357");
+    }
+
+    #[test]
+    fn part2_example() {
+        assert_eq!(part2(EXAMPLE), "3121910778619");
+    }
 }

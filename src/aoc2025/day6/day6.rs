@@ -1,5 +1,4 @@
-fn part1() {
-    let input = include_str!("input.txt");
+pub fn part1(input: &str) -> String {
     let input: Vec<&str> = input.split("\n").collect();
     let ops: Vec<char> = input
         .last()
@@ -35,11 +34,10 @@ fn part1() {
     }
 
     let sum: u64 = vals.iter().sum();
-    println!("(Part 1) Sum of answers: {}", sum);
+    sum.to_string()
 }
 
-fn part2() {
-    let input = include_str!("input.txt");
+pub fn part2(input: &str) -> String {
     let input: Vec<&str> = input.split("\n").collect();
     let input: Vec<Vec<char>> = input.iter().map(|s| (*s).chars().collect()).collect();
 
@@ -85,12 +83,28 @@ fn part2() {
 
     sum += current_op.unwrap().1;
 
-    println!("(Part 2) Sum of answers: {}", sum);
+    sum.to_string()
 }
 
 pub fn day6() {
     println!("---- DAY 6 ----");
-    part1();
-    part2();
+    crate::run(include_str!("input.txt"), &[part1, part2]);
     println!("");
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const EXAMPLE: &str = "123 328  51 64 \n 45 64  387 23 \n  6 98  215 314\n*   +   *   +  ";
+
+    #[test]
+    fn part1_example() {
+        assert_eq!(part1(EXAMPLE), "4277556");
+    }
+
+    #[test]
+    fn part2_example() {
+        assert_eq!(part2(EXAMPLE), "3263827");
+    }
 }

@@ -1,7 +1,6 @@
 use std::collections::HashMap;
 
-fn part1() {
-    let input = include_str!("input.txt");
+pub fn part1(input: &str) -> String {
     let mut stones: Vec<u64> = input
         .split(" ")
         .map(|n| n.parse::<u64>().unwrap())
@@ -24,14 +23,10 @@ fn part1() {
 
         stones = new_stones;
     }
-    println!(
-        "(Part 1) Number of stones after 25 blinks: {}",
-        stones.len()
-    );
+    stones.len().to_string()
 }
 
-fn part2() {
-    let input = include_str!("input.txt");
+pub fn part2(input: &str) -> String {
     let stones: Vec<u64> = input
         .split(" ")
         .map(|n| n.parse::<u64>().unwrap())
@@ -62,15 +57,23 @@ fn part2() {
         freq = new_freq;
     }
 
-    println!(
-        "(Part 2) Number of stones after 75 blinks: {}",
-        freq.values().sum::<u64>()
-    );
+    freq.values().sum::<u64>().to_string()
 }
 
 pub fn day11() {
     println!("---- DAY 11 ----");
-    part1();
-    part2();
+    crate::run(include_str!("input.txt"), &[part1, part2]);
     println!("");
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const EXAMPLE: &str = "125 17";
+
+    #[test]
+    fn part1_example() {
+        assert_eq!(part1(EXAMPLE), "55312");
+    }
 }

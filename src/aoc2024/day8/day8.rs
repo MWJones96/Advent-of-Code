@@ -2,8 +2,7 @@ use std::collections::{HashMap, HashSet};
 
 use regex::Regex;
 
-fn part1() {
-    let input = include_str!("input.txt");
+pub fn part1(input: &str) -> String {
     let re = Regex::new(r"[0-9a-zA-Z]").unwrap();
     let mut nodes: HashMap<char, Vec<(u8, u8)>> = HashMap::new();
     let mut antinodes: HashSet<(u8, u8)> = HashSet::new();
@@ -66,11 +65,10 @@ fn part1() {
             }
         }
     }
-    println!("(Part 1) Unique antinode locations: {}", antinodes.len());
+    antinodes.len().to_string()
 }
 
-fn part2() {
-    let input = include_str!("input.txt");
+pub fn part2(input: &str) -> String {
     let re = Regex::new(r"[0-9a-zA-Z]").unwrap();
     let mut nodes: HashMap<char, Vec<(u8, u8)>> = HashMap::new();
     let mut antinodes: HashSet<(u8, u8)> = HashSet::new();
@@ -110,12 +108,39 @@ fn part2() {
             }
         }
     }
-    println!("(Part 2) Unique antinode locations: {}", antinodes.len());
+    antinodes.len().to_string()
 }
 
 pub fn day8() {
     println!("---- DAY 8 ----");
-    part1();
-    part2();
+    crate::run(include_str!("input.txt"), &[part1, part2]);
     println!("");
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const EXAMPLE: &str = "............
+........0...
+.....0......
+.......0....
+....0.......
+......A.....
+............
+............
+........A...
+.........A..
+............
+............";
+
+    #[test]
+    fn part1_example() {
+        assert_eq!(part1(EXAMPLE), "14");
+    }
+
+    #[test]
+    fn part2_example() {
+        assert_eq!(part2(EXAMPLE), "34");
+    }
 }

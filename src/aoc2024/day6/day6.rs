@@ -54,8 +54,7 @@ fn is_path_a_loop(
     false
 }
 
-fn part1() {
-    let input = include_str!("input.txt");
+pub fn part1(input: &str) -> String {
     let mut obstacles: HashSet<(i32, i32)> = HashSet::new();
     let mut visited: HashSet<(u8, u8)> = HashSet::new();
 
@@ -91,11 +90,10 @@ fn part1() {
         }
     }
 
-    println!("(Part 1) Distinct positions visited: {}", visited.len());
+    visited.len().to_string()
 }
 
-fn part2() {
-    let input = include_str!("input.txt");
+pub fn part2(input: &str) -> String {
     let mut obstacles: HashSet<(i32, i32)> = HashSet::new();
     let mut visited: HashSet<(u8, u8)> = HashSet::new();
 
@@ -147,12 +145,39 @@ fn part2() {
         obstacles.remove(&(v.0 as i32, v.1 as i32));
     }
 
-    println!("(Part 2) Positions for obstruction: {}", sum);
+    sum.to_string()
 }
 
 pub fn day6() {
     println!("---- DAY 6 ----");
-    part1();
-    part2();
+    crate::run(include_str!("input.txt"), &[part1, part2]);
     println!("");
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const EXAMPLE: &str = "\
+....#.....
+.........#
+..........
+..#.......
+.......#..
+..........
+.#..^.....
+........#.
+#.........
+......#...
+";
+
+    #[test]
+    fn part1_example() {
+        assert_eq!(part1(EXAMPLE), "41");
+    }
+
+    #[test]
+    fn part2_example() {
+        assert_eq!(part2(EXAMPLE), "6");
+    }
 }

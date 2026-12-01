@@ -1,7 +1,6 @@
 use regex::Regex;
 
-fn part1() {
-    let input = include_str!("input.txt");
+pub fn part1(input: &str) -> String {
     let mut stars = 0;
     let mut star_counts = vec![];
 
@@ -42,14 +41,56 @@ fn part1() {
         }
     }
 
-    println!(
-        "(Part 1) Number of regions that can fit presents: {}<=X<={}",
-        yes,
-        yes + maybe
-    );
+    format!("{}<=X<={}", yes, yes + maybe)
 }
 
 pub fn day12() {
     println!("---- DAY 12 ----");
-    part1();
+    crate::run(include_str!("input.txt"), &[part1]);
+    println!("");
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const EXAMPLE: &str = "0:
+###
+##.
+##.
+
+1:
+###
+##.
+.##
+
+2:
+.##
+###
+##.
+
+3:
+##.
+###
+##.
+
+4:
+###
+#..
+###
+
+5:
+###
+.#.
+###
+
+4x4: 0 0 0 0 2 0
+12x5: 1 0 1 0 2 2
+12x5: 1 0 1 0 3 2";
+
+    #[test]
+    #[ignore = "area bounds aren't tight on the example: returns 0<=X<=3"]
+    fn part1_example() {
+        assert_eq!(part1(EXAMPLE), "2");
+    }
 }

@@ -43,8 +43,7 @@ fn dfs(seen: &mut HashSet<(u8, u8)>, grid: &Vec<Vec<u8>>, row: i8, col: i8, curr
     dfs(seen, grid, row, col - 1, curr + 1);
 }
 
-fn part1() {
-    let input = include_str!("input.txt");
+pub fn part1(input: &str) -> String {
     let mut grid: Vec<Vec<u8>> =
         vec![vec![0; input.lines().collect::<Vec<_>>().len()]; input.lines().count()];
     for (row, line) in input.lines().enumerate() {
@@ -65,11 +64,10 @@ fn part1() {
             sum += seen.len() as u64;
         }
     }
-    println!("(Part 1) Sum of trailhead scores: {}", sum);
+    sum.to_string()
 }
 
-fn part2() {
-    let input = include_str!("input.txt");
+pub fn part2(input: &str) -> String {
     let mut grid: Vec<Vec<u8>> =
         vec![vec![0; input.lines().collect::<Vec<_>>().len()]; input.lines().count()];
     for (row, line) in input.lines().enumerate() {
@@ -88,12 +86,35 @@ fn part2() {
             sum += dfs2(&grid, row.0 as i8, col.0 as i8, 0);
         }
     }
-    println!("(Part 2) Sum of trailhead ratings: {}", sum);
+    sum.to_string()
 }
 
 pub fn day10() {
     println!("---- DAY 10 ----");
-    part1();
-    part2();
+    crate::run(include_str!("input.txt"), &[part1, part2]);
     println!("");
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const EXAMPLE: &str = "89010123
+78121874
+87430965
+96549874
+45678903
+32019012
+01329801
+10456732";
+
+    #[test]
+    fn part1_example() {
+        assert_eq!(part1(EXAMPLE), "36");
+    }
+
+    #[test]
+    fn part2_example() {
+        assert_eq!(part2(EXAMPLE), "81");
+    }
 }

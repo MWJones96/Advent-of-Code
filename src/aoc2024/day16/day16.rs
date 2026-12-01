@@ -180,8 +180,7 @@ fn dfs2(
     min
 }
 
-fn part1() {
-    let input = include_str!("input.txt");
+pub fn part1(input: &str) -> String {
     let mut grid: Vec<Vec<char>> = vec![];
     let mut start_idx = (0, 0);
     for (row, line) in input.lines().enumerate() {
@@ -206,11 +205,10 @@ fn part1() {
         &mut best_so_far,
     );
 
-    println!("(Part 1) Shortest path to end: {}", best_score);
+    best_score.to_string()
 }
 
-fn part2() {
-    let input = include_str!("input.txt");
+pub fn part2(input: &str) -> String {
     let mut grid: Vec<Vec<char>> = vec![];
     let mut start_idx = (0, 0);
     for (row, line) in input.lines().enumerate() {
@@ -247,12 +245,61 @@ fn part2() {
         &mut best_so_far,
         &mut best_tiles,
     );
-    println!("(Part 2) Number of best path tiles: {}", best_tiles.len());
+    best_tiles.len().to_string()
 }
 
 pub fn day16() {
     println!("---- DAY 16 ----");
-    part1();
-    part2();
+    crate::run(include_str!("input.txt"), &[part1, part2]);
     println!("");
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const EXAMPLE: &str = "###############
+#.......#....E#
+#.#.###.#.###.#
+#.....#.#...#.#
+#.###.#####.#.#
+#.#.#.......#.#
+#.#.#####.###.#
+#...........#.#
+###.#.#####.#.#
+#...#.....#.#.#
+#.#.#.###.#.#.#
+#.....#...#.#.#
+#.###.#.#.#.#.#
+#S..#.....#...#
+###############";
+    const EXAMPLE2: &str = "#################
+#...#...#...#..E#
+#.#.#.#.#.#.#.#.#
+#.#.#.#...#...#.#
+#.#.#.#.###.#.#.#
+#...#.#.#.....#.#
+#.#.#.#.#.#####.#
+#.#...#.#.#.....#
+#.#.#####.#.###.#
+#.#.#.......#...#
+#.#.###.#####.###
+#.#.#...#.....#.#
+#.#.#.#####.###.#
+#.#.#.........#.#
+#.#.#.#########.#
+#S#.............#
+#################";
+
+    #[test]
+    fn part1_example() {
+        assert_eq!(part1(EXAMPLE), "7036");
+        assert_eq!(part1(EXAMPLE2), "11048");
+    }
+
+    #[test]
+    fn part2_example() {
+        assert_eq!(part2(EXAMPLE), "45");
+        assert_eq!(part2(EXAMPLE2), "64");
+    }
 }

@@ -32,19 +32,17 @@ fn _get_accessible_rolls(grid: &Vec<Vec<char>>) -> Vec<(usize, usize)> {
     acc
 }
 
-fn part1() {
-    let input = include_str!("input.txt");
+pub fn part1(input: &str) -> String {
     let input = input
         .lines()
         .map(|line| line.chars().collect())
         .collect::<Vec<Vec<char>>>();
 
     let acc = _get_accessible_rolls(&input);
-    println!("(Part 1) Rolls of paper accessible: {}", acc.len());
+    acc.len().to_string()
 }
 
-fn part2() {
-    let input = include_str!("input.txt");
+pub fn part2(input: &str) -> String {
     let mut input = input
         .lines()
         .map(|line| line.chars().collect())
@@ -62,12 +60,28 @@ fn part2() {
         }
     }
 
-    println!("(Part 2) Rolls of paper removed: {}", sum);
+    sum.to_string()
 }
 
 pub fn day4() {
     println!("---- DAY 4 ----");
-    part1();
-    part2();
+    crate::run(include_str!("input.txt"), &[part1, part2]);
     println!("");
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const EXAMPLE: &str = "..@@.@@@@.\n@@@.@.@.@@\n@@@@@.@.@@\n@.@@@@..@.\n@@.@@@@.@@\n.@@@@@@@.@\n.@.@.@.@@@\n@.@@@.@@@@\n.@@@@@@@@.\n@.@.@@@.@.";
+
+    #[test]
+    fn part1_example() {
+        assert_eq!(part1(EXAMPLE), "13");
+    }
+
+    #[test]
+    fn part2_example() {
+        assert_eq!(part2(EXAMPLE), "43");
+    }
 }

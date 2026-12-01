@@ -1,7 +1,6 @@
 use regex::Regex;
 
-fn part1() {
-    let input = include_str!("input.txt");
+pub fn part1(input: &str) -> String {
     let re = Regex::new(r"mul\(\d+\,\d+\)").unwrap();
     let mut sum: u64 = 0;
     for line in input.lines() {
@@ -13,10 +12,10 @@ fn part1() {
         }
     }
 
-    println!("(Part 1) Sum of multiplications: {}", sum);
+    sum.to_string()
 }
 
-fn part2() {
+pub fn part2(input: &str) -> String {
     #[derive(Debug)]
     enum Event {
         Do,
@@ -24,7 +23,6 @@ fn part2() {
         Mul(u64),
     }
 
-    let input = include_str!("input.txt");
     let re_mul = Regex::new(r"mul\(\d+\,\d+\)").unwrap();
     let re_do = Regex::new(r"do\(\)").unwrap();
     let re_dont = Regex::new(r"don\'t\(\)").unwrap();
@@ -65,12 +63,28 @@ fn part2() {
         }
     }
 
-    println!("(Part 2) Sum of enabled multiplications: {}", sum);
+    sum.to_string()
 }
 
 pub fn day3() {
     println!("---- DAY 3 ----");
-    part1();
-    part2();
+    crate::run(include_str!("input.txt"), &[part1, part2]);
     println!("");
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const EXAMPLE: &str = "xmul(2,4)&mul[3,7]!^don't()_mul(5,5)+mul(32,64](mul(11,8)undo()?mul(8,5))";
+
+    #[test]
+    fn part1_example() {
+        assert_eq!(part1(EXAMPLE), "161");
+    }
+
+    #[test]
+    fn part2_example() {
+        assert_eq!(part2(EXAMPLE), "48");
+    }
 }

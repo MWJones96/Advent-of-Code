@@ -17,13 +17,12 @@ fn _merge_ranges(ranges: &Vec<(u64, u64)>) -> Vec<(u64, u64)> {
     merged
 }
 
-fn part1() {
+pub fn part1(input: &str) -> String {
     #[derive(Debug)]
     enum ReadType {
         RANGE,
         ID,
     }
-    let input = include_str!("input.txt");
     let mut read_type = ReadType::RANGE;
     let mut ranges: Vec<(u64, u64)> = vec![];
     let mut ids: Vec<u64> = vec![];
@@ -66,11 +65,10 @@ fn part1() {
         }
     }
 
-    println!("(Part 1) Fresh ingredient count: {}", count);
+    count.to_string()
 }
 
-fn part2() {
-    let input = include_str!("input.txt");
+pub fn part2(input: &str) -> String {
     let mut ranges: Vec<(u64, u64)> = vec![];
     for line in input.lines() {
         if line.len() == 0 {
@@ -90,12 +88,28 @@ fn part2() {
         count += range.1 - range.0 + 1
     }
 
-    println!("(Part 2) Fresh ingredient count: {}", count);
+    count.to_string()
 }
 
 pub fn day5() {
     println!("---- DAY 5 ----");
-    part1();
-    part2();
+    crate::run(include_str!("input.txt"), &[part1, part2]);
     println!("");
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const EXAMPLE: &str = "3-5\n10-14\n16-20\n12-18\n\n1\n5\n8\n11\n17\n32";
+
+    #[test]
+    fn part1_example() {
+        assert_eq!(part1(EXAMPLE), "3");
+    }
+
+    #[test]
+    fn part2_example() {
+        assert_eq!(part2(EXAMPLE), "14");
+    }
 }

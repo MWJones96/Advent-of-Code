@@ -36,8 +36,12 @@ fn union(parents: &mut Vec<usize>, x: usize, y: usize) -> bool {
     parent_y != parent_x
 }
 
-fn part1() {
-    let input = include_str!("input.txt").split("\n").collect::<Vec<&str>>();
+pub fn part1(input: &str) -> String {
+    solve1(input, 1000)
+}
+
+fn solve1(input: &str, connections: usize) -> String {
+    let input = input.split("\n").collect::<Vec<&str>>();
     let input: Vec<Vec<u64>> = input
         .iter()
         .map(|s| (*s).split(",").map(|s2| s2.parse().unwrap()).collect())
@@ -60,7 +64,7 @@ fn part1() {
             heap.push((Reverse(OrderedFloat(dist)), i, j));
         }
     }
-    for _ in 0..min(1000, heap.len()) {
+    for _ in 0..min(connections, heap.len()) {
         let (_, i, j) = heap.pop().unwrap();
         union(&mut parents, i, j);
     }
@@ -74,14 +78,16 @@ fn part1() {
     let mut vals: Vec<u64> = freq.values().cloned().collect();
     vals.sort_by(|a, b| b.cmp(a));
 
-    println!(
-        "(Part 1) Product of three largest circuits: {}",
-        vals[0..3].iter().copied().reduce(|a, b| a * b).unwrap()
-    );
+    vals[0..3]
+        .iter()
+        .copied()
+        .reduce(|a, b| a * b)
+        .unwrap()
+        .to_string()
 }
 
-fn part2() {
-    let input = include_str!("input.txt").split("\n").collect::<Vec<&str>>();
+pub fn part2(input: &str) -> String {
+    let input = input.split("\n").collect::<Vec<&str>>();
     let input: Vec<Vec<u64>> = input
         .iter()
         .map(|s| (*s).split(",").map(|s2| s2.parse().unwrap()).collect())
@@ -112,15 +118,47 @@ fn part2() {
             x2 = junction_boxes[j].x
         }
     }
-    println!(
-        "(Part 2) Product of X co-ords of last two junction boxes: {}",
-        x1 * x2
-    );
+    (x1 * x2).to_string()
 }
 
 pub fn day8() {
     println!("---- DAY 8 ----");
-    part1();
-    part2();
+    crate::run(include_str!("input.txt"), &[part1, part2]);
     println!("");
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const EXAMPLE: &str = "162,817,812
+57,618,57
+906,360,560
+592,479,940
+352,342,300
+466,668,158
+542,29,236
+431,825,988
+739,650,466
+52,470,668
+216,146,977
+819,987,18
+117,168,530
+805,96,715
+346,949,466
+970,615,88
+941,993,340
+862,61,35
+984,92,344
+425,690,689";
+
+    #[test]
+    fn part1_example() {
+        assert_eq!(solve1(EXAMPLE, 10), "40");
+    }
+
+    #[test]
+    fn part2_example() {
+        assert_eq!(part2(EXAMPLE), "25272");
+    }
 }

@@ -70,8 +70,7 @@ fn execute_instruction(
     }
 }
 
-fn part1() {
-    let input = include_str!("input.txt");
+pub fn part1(input: &str) -> String {
     let input = input.lines().collect::<Vec<&str>>();
 
     let mut a = input[0]
@@ -115,7 +114,7 @@ fn part1() {
         }
     }
 
-    println!("(Part 1) Program output: {}", print.join(","));
+    print.join(",")
 }
 
 #[derive(Debug)]
@@ -239,7 +238,7 @@ fn dfs(tree: &Vec<Matches>, idx: usize, prev: u16, min_val: &mut u64) -> Option<
     None
 }
 
-fn part2() {
+pub fn part2(input: &str) -> String {
     /*
     BST 4, B = A & 111
     BXL 3, B = B ^ 3
@@ -261,7 +260,6 @@ fn part2() {
     } while (a != 0);
 
     */
-    let input = include_str!("input.txt");
     let input = input.lines().collect::<Vec<&str>>();
 
     let program: Vec<&str> = input[4]
@@ -307,15 +305,27 @@ fn part2() {
 
     let mut min_val = u64::MAX;
     dfs(&tree, 0, 0, &mut min_val);
-    println!(
-        "(Part 2) Minimum value of A to output copy of itself: {}",
-        min_val
-    )
+    min_val.to_string()
 }
 
 pub fn day17() {
     println!("---- DAY 17 ----");
-    part1();
-    part2();
+    crate::run(include_str!("input.txt"), &[part1, part2]);
     println!("");
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const EXAMPLE: &str = "Register A: 729
+Register B: 0
+Register C: 0
+
+Program: 0,1,5,4,3,0";
+
+    #[test]
+    fn part1_example() {
+        assert_eq!(part1(EXAMPLE), "4,6,3,5,6,3,5,2,1,0");
+    }
 }

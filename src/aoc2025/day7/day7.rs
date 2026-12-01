@@ -1,7 +1,6 @@
 use std::collections::HashMap;
 
-fn part1() {
-    let input = include_str!("input.txt");
+pub fn part1(input: &str) -> String {
     let input: Vec<&str> = input.split("\n").collect();
     let mut input: Vec<Vec<char>> = input.iter().map(|c| c.chars().collect()).collect();
 
@@ -33,10 +32,10 @@ fn part1() {
         }
     }
 
-    println!("(Part 1) Tachyon beam splits: {}", split_count);
+    split_count.to_string()
 }
 
-fn part2() {
+pub fn part2(input: &str) -> String {
     fn dfs(memo: &mut HashMap<(u64, u64), u64>, input: &Vec<Vec<char>>, row: u64, col: u64) -> u64 {
         if row == input.len() as u64 {
             return 1;
@@ -63,20 +62,47 @@ fn part2() {
         }
     }
 
-    let input = include_str!("input.txt");
     let input: Vec<&str> = input.split("\n").collect();
     let input: Vec<Vec<char>> = input.iter().map(|c| c.chars().collect()).collect();
     let start_col = input[0].iter().position(|c| *c == 'S').unwrap();
 
-    println!(
-        "(Part 2) Number of timelines: {}",
-        dfs(&mut HashMap::new(), &input, 0, start_col as u64)
-    );
+    dfs(&mut HashMap::new(), &input, 0, start_col as u64).to_string()
 }
 
 pub fn day7() {
     println!("---- DAY 7 ----");
-    part1();
-    part2();
+    crate::run(include_str!("input.txt"), &[part1, part2]);
     println!("");
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const EXAMPLE: &str = ".......S.......
+...............
+.......^.......
+...............
+......^.^......
+...............
+.....^.^.^.....
+...............
+....^.^...^....
+...............
+...^.^...^.^...
+...............
+..^...^.....^..
+...............
+.^.^.^.^.^...^.
+...............";
+
+    #[test]
+    fn part1_example() {
+        assert_eq!(part1(EXAMPLE), "21");
+    }
+
+    #[test]
+    fn part2_example() {
+        assert_eq!(part2(EXAMPLE), "40");
+    }
 }

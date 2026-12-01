@@ -21,8 +21,7 @@ fn contains_no_robot_overlap(width: i16, height: i16, robots: &Vec<Robot>) -> bo
     return true;
 }
 
-fn part1() {
-    let input = include_str!("input.txt");
+pub fn part1(input: &str) -> String {
     let mut width = 0;
     let mut height = 0;
 
@@ -86,14 +85,10 @@ fn part1() {
         }
     }
 
-    println!(
-        "(Part 1) Safety factor: {}",
-        quad_tl * quad_tr * quad_bl * quad_br
-    );
+    (quad_tl * quad_tr * quad_bl * quad_br).to_string()
 }
 
-fn part2() {
-    let input = include_str!("input.txt");
+pub fn part2(input: &str) -> String {
     let mut width = 0;
     let mut height = 0;
 
@@ -132,25 +127,34 @@ fn part2() {
         seconds += 1;
     }
 
-    let mut grid: Vec<Vec<_>> = vec![vec!['.'; width as usize]; height as usize];
-
-    for r in robots {
-        grid[r.row as usize][r.col as usize] = '*';
-    }
-
-    for row in grid {
-        println!("{}", row.iter().collect::<String>());
-    }
-
-    println!(
-        "(Part 2): Minimum seconds elapsed for Easter Egg: {}",
-        seconds
-    );
+    seconds.to_string()
 }
 
 pub fn day14() {
     println!("---- DAY 14 ----");
-    part1();
-    part2();
+    crate::run(include_str!("input.txt"), &[part1, part2]);
     println!("");
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const EXAMPLE: &str = "p=0,4 v=3,-3
+p=6,3 v=-1,-3
+p=10,3 v=-1,2
+p=2,0 v=2,-1
+p=0,0 v=1,3
+p=3,0 v=-2,-2
+p=7,6 v=-1,-3
+p=3,0 v=-1,-2
+p=9,3 v=2,3
+p=7,3 v=-1,2
+p=2,4 v=2,-3
+p=9,5 v=-3,-3";
+
+    #[test]
+    fn part1_example() {
+        assert_eq!(part1(EXAMPLE), "12");
+    }
 }

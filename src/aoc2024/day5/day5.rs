@@ -60,8 +60,7 @@ fn in_order(nums: &Vec<u8>, nodes: &HashMap<u8, HashSet<u8>>) -> bool {
     return true;
 }
 
-fn part1() {
-    let input = include_str!("input.txt");
+pub fn part1(input: &str) -> String {
     let mut nodes: HashMap<u8, HashSet<u8>> = HashMap::new();
     let mut sum: u64 = 0;
 
@@ -81,14 +80,10 @@ fn part1() {
             }
         }
     }
-    println!(
-        "(Part 1) Sum of middle pages of correctly-ordered updates: {}",
-        sum
-    );
+    sum.to_string()
 }
 
-fn part2() {
-    let input = include_str!("input.txt");
+pub fn part2(input: &str) -> String {
     let mut nodes: HashMap<u8, HashSet<u8>> = HashMap::new();
     let mut sum: u64 = 0;
 
@@ -109,12 +104,55 @@ fn part2() {
             }
         }
     }
-    println!("(Part 2) Sum of middle pages of corrected updates: {}", sum);
+    sum.to_string()
 }
 
 pub fn day5() {
     println!("---- DAY 5 ----");
-    part1();
-    part2();
+    crate::run(include_str!("input.txt"), &[part1, part2]);
     println!("");
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const EXAMPLE: &str = "47|53
+97|13
+97|61
+97|47
+75|29
+61|13
+75|53
+29|13
+97|29
+53|29
+61|53
+97|53
+61|29
+47|13
+75|47
+97|75
+47|61
+75|61
+47|29
+75|13
+53|13
+
+75,47,61,53,29
+97,61,53,29,13
+75,29,13
+75,97,47,61,53
+61,13,29
+97,13,75,29,47";
+
+    #[test]
+    fn part1_example() {
+        assert_eq!(part1(EXAMPLE), "143");
+    }
+
+    #[test]
+    fn part2_example() {
+        assert_eq!(part2(EXAMPLE), "123");
+    }
 }

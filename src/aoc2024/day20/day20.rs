@@ -23,8 +23,11 @@ fn dfs(
     dfs(grid, seen, row, col - 1, depth + 1);
 }
 
-fn part1() {
-    let input = include_str!("input.txt");
+pub fn part1(input: &str) -> String {
+    solve1(input, 100)
+}
+
+fn solve1(input: &str, threshold: i64) -> String {
     let grid: Vec<&str> = input.split("\n").collect();
     let mut skips: u64 = 0;
     let mut seen: HashMap<(usize, usize), usize> = HashMap::new();
@@ -42,37 +45,40 @@ fn part1() {
         if *row >= 2 && seen.contains_key(&(row - 2, *col)) {
             let skip_dist = 2 + seen.get(&(row - 2, *col)).unwrap();
             let timesave = dist_to_end as i64 - skip_dist as i64;
-            if timesave >= 100 {
+            if timesave >= threshold {
                 skips += 1;
             }
         }
         if seen.contains_key(&(row + 2, *col)) {
             let skip_dist = 2 + seen.get(&(row + 2, *col)).unwrap();
             let timesave = dist_to_end as i64 - skip_dist as i64;
-            if timesave >= 100 {
+            if timesave >= threshold {
                 skips += 1;
             }
         }
         if *col >= 2 && seen.contains_key(&(*row, col - 2)) {
             let skip_dist = 2 + seen.get(&(*row, col - 2)).unwrap();
             let timesave = dist_to_end as i64 - skip_dist as i64;
-            if timesave >= 100 {
+            if timesave >= threshold {
                 skips += 1;
             }
         }
         if seen.contains_key(&(*row, col + 2)) {
             let skip_dist = 2 + seen.get(&(*row, col + 2)).unwrap();
             let timesave = dist_to_end as i64 - skip_dist as i64;
-            if timesave >= 100 {
+            if timesave >= threshold {
                 skips += 1;
             }
         }
     }
-    println!("(Part 1) Cheats saving >= 100ps: {}", skips);
+    skips.to_string()
 }
 
-fn part2() {
-    let input = include_str!("input.txt");
+pub fn part2(input: &str) -> String {
+    solve2(input, 100)
+}
+
+fn solve2(input: &str, threshold: i64) -> String {
     let grid: Vec<&str> = input.split("\n").collect();
     let mut skips: u64 = 0;
     let mut seen: HashMap<(usize, usize), usize> = HashMap::new();
@@ -93,18 +99,51 @@ fn part2() {
                 let dist_to_end = *seen.get(k1).unwrap();
                 let skip_dist = diff + *seen.get(k2).unwrap();
                 let timesave = dist_to_end as i64 - skip_dist as i64;
-                if timesave >= 100 {
+                if timesave >= threshold {
                     skips += 1;
                 }
             }
         }
     }
-    println!("(Part 2) Cheats saving >= 100ps: {}", skips);
+    skips.to_string()
 }
 
 pub fn day20() {
     println!("---- DAY 20 ----");
-    part1();
-    part2();
+    crate::run(include_str!("input.txt"), &[part1, part2]);
     println!("");
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const EXAMPLE: &str = "###############
+#...#...#.....#
+#.#.#.#.#.###.#
+#S#...#.#.#...#
+#######.#.#.###
+#######.#.#...#
+#######.#.###.#
+###..E#...#...#
+###.#######.###
+#...###...#...#
+#.#####.#.###.#
+#.#...#.#.#...#
+#.#.#.#.#.#.###
+#...#...#...###
+###############
+";
+
+    #[test]
+    fn part1_example() {
+        assert_eq!(solve1(EXAMPLE, 64), "1");
+        assert_eq!(solve1(EXAMPLE, 20), "5");
+    }
+
+    #[test]
+    fn part2_example() {
+        assert_eq!(solve2(EXAMPLE, 76), "3");
+        assert_eq!(solve2(EXAMPLE, 50), "285");
+    }
 }

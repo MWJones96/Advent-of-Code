@@ -47,13 +47,16 @@ fn does_path_exist(
     return false;
 }
 
-fn part1() {
-    let input = include_str!("input.txt");
+pub fn part1(input: &str) -> String {
+    solve1(input, 1024)
+}
+
+fn solve1(input: &str, bytes: usize) -> String {
     let lines: Vec<_> = input.lines().collect();
     let mut obstacles: HashSet<(u8, u8)> = HashSet::new();
     let mut height: u8 = 0;
     let mut width: u8 = 0;
-    for line in &lines[0..1024] {
+    for line in &lines[0..bytes] {
         let line = line.split_once(",").unwrap();
         let (col, row) = (line.0.parse::<u8>().unwrap(), line.1.parse::<u8>().unwrap());
         obstacles.insert((row, col));
@@ -102,11 +105,10 @@ fn part1() {
         idx += 1;
     }
 
-    println!("(Part 1) Shortest path with 1024 obstacles: {}", idx);
+    idx.to_string()
 }
 
-fn part2() {
-    let input = include_str!("input.txt");
+pub fn part2(input: &str) -> String {
     let lines: Vec<_> = input.lines().collect();
     let mut obstacles: Vec<(u8, u8)> = Vec::new();
     let mut height: u8 = 0;
@@ -140,15 +142,53 @@ fn part2() {
     }
 
     let obstacle = obstacles[l];
-    println!(
-        "(Part 2) First byte preventing exit: {},{}",
-        obstacle.1, obstacle.0
-    );
+    format!("{},{}", obstacle.1, obstacle.0)
 }
 
 pub fn day18() {
     println!("---- DAY 18 ----");
-    part1();
-    part2();
+    crate::run(include_str!("input.txt"), &[part1, part2]);
     println!("");
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const EXAMPLE: &str = "5,4
+4,2
+4,5
+3,0
+2,1
+6,3
+2,4
+1,5
+0,6
+3,3
+2,6
+5,1
+1,2
+5,5
+2,5
+6,5
+1,4
+0,4
+6,4
+1,1
+6,1
+1,0
+0,5
+1,6
+2,0
+";
+
+    #[test]
+    fn part1_example() {
+        assert_eq!(solve1(EXAMPLE, 12), "22");
+    }
+
+    #[test]
+    fn part2_example() {
+        assert_eq!(part2(EXAMPLE), "6,1");
+    }
 }

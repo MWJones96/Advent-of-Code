@@ -121,8 +121,7 @@ fn push(grid: &mut Vec<Vec<GridElement>>, pos: (isize, isize), dir: (isize, isiz
     }
 }
 
-fn part1() {
-    let input = include_str!("input.txt");
+pub fn part1(input: &str) -> String {
     let mut is_reading_grid = true;
     let mut grid: Vec<Vec<GridElement>> = vec![];
     let mut pos: (isize, isize) = (0, 0);
@@ -170,11 +169,10 @@ fn part1() {
             }
         }
     }
-    println!("(Part 1) Sum of GPS co-ordinates: {}", sum);
+    sum.to_string()
 }
 
-fn part2() {
-    let input = include_str!("input.txt");
+pub fn part2(input: &str) -> String {
     let mut is_reading_grid = true;
     let mut grid: Vec<Vec<GridElement>> = vec![];
     let mut pos: (isize, isize) = (0, 0);
@@ -260,12 +258,62 @@ fn part2() {
         }
     }
 
-    println!("(Part 2) Sum of GPS co-ordinates: {}", sum);
+    sum.to_string()
 }
 
 pub fn day15() {
     println!("---- DAY 15 ----");
-    part1();
-    part2();
+    crate::run(include_str!("input.txt"), &[part1, part2]);
     println!("");
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const EXAMPLE: &str = "##########
+#..O..O.O#
+#......O.#
+#.OO..O.O#
+#..O@..O.#
+#O#..O...#
+#O..O..O.#
+#.OO.O.OO#
+#....O...#
+##########
+
+<vv>^<v^>v>^vv^v>v<>v^v<v<^vv<<<^><<><>>v<vvv<>^v^>^<<<><<v<<<v^vv^v>^
+vvv<<^>^v^^><<>>><>^<<><^vv^^<>vvv<>><^^v>^>vv<>v<<<<v<^v>^<^^>>>^<v<v
+><>vv>v^v^<>><>>>><^^>vv>v<^^^>>v^v^<^^>v^^>v^<^v>v<>>v^v^<v>v^^<^^vv<
+<<v<^>>^^^^>>>v^<>vvv^><v<<<>^^^vv^<vvv>^>v<^^^^v<>^>vvvv><>>v^<<^^^^^
+^><^><>>><>^^<<^^v>>><^<v>^<vv>>v>>>^v><>^v><<<<v>>v<v<v>vvv>^<><<>^><
+^>><>^v<><^vvv<^^<><v<<<<<><^v<<<><<<^^<v<^^^><^>>^<v^><<<^>>^v<v^v<v^
+>^>>^v>vv>^<<^v<>><<><<v<<v><>v<^vv<<<>^^v^>^^>>><<^v>>v^v><^^>>^<>vv^
+<><^^>^^^<><vvvvv^v<v<<>^v<v>v<<^><<><<><<<^^<<<^<<>><<><^^^>^^<>^>v<>
+^^>vv<^v^v<vv>^<><v<^v>^^^>>>^^vvv^>vvv<>>>^<^>>>>>^<<^v>^vvv<>^<><<v>
+v^^>>><<^^<>>^v^<v^vv<>v^<<>^<^v^v><^<<<><<^<v><v<>vv>>v><v^<vv<>v^<<^";
+
+    const EXAMPLE2: &str = "#######
+#.....#
+#.O#..#
+#..O@.#
+#.....#
+#######
+
+<v<<^";
+
+    #[test]
+    fn part1_example() {
+        assert_eq!(part1(EXAMPLE), "10092");
+    }
+
+    #[test]
+    fn part2_example() {
+        assert_eq!(part2(EXAMPLE), "9021");
+    }
+
+    #[test]
+    fn part2_small_example() {
+        assert_eq!(part2(EXAMPLE2), "509");
+    }
 }

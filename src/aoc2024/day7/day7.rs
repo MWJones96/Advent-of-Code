@@ -30,8 +30,7 @@ fn is_valid2(nums: &Vec<u64>, idx: usize, int_num: u64, target_num: u64) -> bool
         )
 }
 
-fn part1() {
-    let input = include_str!("input.txt");
+pub fn part1(input: &str) -> String {
     let mut sum: u64 = 0;
     for line in input.lines() {
         let (target, nums) = line.split_once(":").unwrap();
@@ -43,11 +42,10 @@ fn part1() {
         }
     }
 
-    println!("(Part 1) Total calibration result: {}", sum);
+    sum.to_string()
 }
 
-fn part2() {
-    let input = include_str!("input.txt");
+pub fn part2(input: &str) -> String {
     let mut sum: u64 = 0;
     for line in input.lines() {
         let (target, nums) = line.split_once(":").unwrap();
@@ -59,12 +57,36 @@ fn part2() {
         }
     }
 
-    println!("(Part 2) Total calibration result: {}", sum);
+    sum.to_string()
 }
 
 pub fn day7() {
     println!("---- DAY 7 ----");
-    part1();
-    part2();
+    crate::run(include_str!("input.txt"), &[part1, part2]);
     println!("");
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const EXAMPLE: &str = "190: 10 19
+3267: 81 40 27
+83: 17 5
+156: 15 6
+7290: 6 8 6 15
+161011: 16 10 13
+192: 17 8 14
+21037: 9 7 18 13
+292: 11 6 16 20";
+
+    #[test]
+    fn part1_example() {
+        assert_eq!(part1(EXAMPLE), "3749");
+    }
+
+    #[test]
+    fn part2_example() {
+        assert_eq!(part2(EXAMPLE), "11387");
+    }
 }

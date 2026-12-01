@@ -49,8 +49,7 @@ fn dfs(
     dfs(grid, seen, row, col - 1, curr, area, perimeter);
 }
 
-fn part1() {
-    let input = include_str!("input.txt");
+pub fn part1(input: &str) -> String {
     let mut grid: Vec<Vec<char>> = vec![];
     let mut seen: HashSet<(u8, u8)> = HashSet::new();
     let mut price: u64 = 0;
@@ -76,11 +75,10 @@ fn part1() {
             price += area * perimeter.len() as u64;
         }
     }
-    println!("(Part 1) Total price of fencing: {}", price);
+    price.to_string()
 }
 
-fn part2() {
-    let input = include_str!("input.txt");
+pub fn part2(input: &str) -> String {
     let mut grid: Vec<Vec<char>> = vec![];
     let mut seen: HashSet<(u8, u8)> = HashSet::new();
     let mut price: u64 = 0;
@@ -139,12 +137,44 @@ fn part2() {
             price += area * sides;
         }
     }
-    println!("(Part 2) Total price of fencing: {}", price);
+    price.to_string()
 }
 
 pub fn day12() {
     println!("---- DAY 12 ----");
-    part1();
-    part2();
+    crate::run(include_str!("input.txt"), &[part1, part2]);
     println!("");
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const EXAMPLE: &str = "RRRRIICCFF
+RRRRIICCCF
+VVRRRCCFFF
+VVRCCCJFFF
+VVVVCJJCFE
+VVIVCCJJEE
+VVIIICJJEE
+MIIIIIJJEE
+MIIISIJEEE
+MMMISSJEEE";
+    const EXAMPLE2: &str = "AAAAAA
+AAABBA
+AAABBA
+ABBAAA
+ABBAAA
+AAAAAA";
+
+    #[test]
+    fn part1_example() {
+        assert_eq!(part1(EXAMPLE), "1930");
+    }
+
+    #[test]
+    fn part2_example() {
+        assert_eq!(part2(EXAMPLE), "1206");
+        assert_eq!(part2(EXAMPLE2), "368");
+    }
 }

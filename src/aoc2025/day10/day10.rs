@@ -7,8 +7,7 @@ use regex::Regex;
 static RE: Lazy<Regex> =
     Lazy::new(|| Regex::new(r"^(\[[^\]]+\])\s+((?:\([^)]+\)\s*)+)\s+(\{[^}]+\})$").unwrap());
 
-fn part1() {
-    let input = include_str!("input.txt");
+pub fn part1(input: &str) -> String {
     let mut sum = 0;
 
     for line in input.split("\n") {
@@ -56,11 +55,10 @@ fn part1() {
         }
         sum += depth;
     }
-    println!("(Part 1) Fewest button presses: {}", sum);
+    sum.to_string()
 }
 
-fn part2() {
-    let input = include_str!("input.txt");
+pub fn part2(input: &str) -> String {
     let mut sum: u64 = 0;
     for line in input.lines() {
         let line = RE.captures(line).unwrap();
@@ -127,12 +125,30 @@ fn part2() {
 
         sum += solutions.iter().min().unwrap();
     }
-    println!("(Part 2) Fewest button presses: {}", sum);
+    sum.to_string()
 }
 
 pub fn day10() {
     println!("---- DAY 10 ----");
-    part1();
-    part2();
+    crate::run(include_str!("input.txt"), &[part1, part2]);
     println!("");
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const EXAMPLE: &str = "[.##.] (3) (1,3) (2) (2,3) (0,2) (0,1) {3,5,4,7}
+[...#.] (0,2,3,4) (2,3) (0,4) (0,1,2) (1,2,3,4) {7,5,12,7,2}
+[.###.#] (0,1,2,3,4) (0,3,4) (0,1,2,4,5) (1,2) {10,11,11,5,10,5}";
+
+    #[test]
+    fn part1_example() {
+        assert_eq!(part1(EXAMPLE), "7");
+    }
+
+    #[test]
+    fn part2_example() {
+        assert_eq!(part2(EXAMPLE), "33");
+    }
 }

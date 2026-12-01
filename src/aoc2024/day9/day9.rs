@@ -1,8 +1,7 @@
 use std::cmp::Reverse;
 use std::collections::{BinaryHeap, HashMap};
 
-fn part1() {
-    let input = include_str!("input.txt");
+pub fn part1(input: &str) -> String {
     let line = input.lines().collect::<Vec<&str>>()[0];
     let mut is_file: bool = true;
     let mut hard_drive: Vec<i16> = vec![];
@@ -50,11 +49,10 @@ fn part1() {
         checksum += *val as u64 * idx as u64;
     }
 
-    println!("(Part 1) Checksum: {}", checksum);
+    checksum.to_string()
 }
 
-fn part2() {
-    let input = include_str!("input.txt");
+pub fn part2(input: &str) -> String {
     let line = input.lines().collect::<Vec<&str>>()[0];
     let mut is_file: bool = true;
     let mut hard_drive: Vec<i16> = vec![];
@@ -125,12 +123,28 @@ fn part2() {
         }
         sum += i as u64 * *n as u64;
     }
-    println!("(Part 2) Checksum: {}", sum);
+    sum.to_string()
 }
 
 pub fn day9() {
     println!("---- DAY 9 ----");
-    part1();
-    part2();
+    crate::run(include_str!("input.txt"), &[part1, part2]);
     println!("");
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const EXAMPLE: &str = "2333133121414131402";
+
+    #[test]
+    fn part1_example() {
+        assert_eq!(part1(EXAMPLE), "1928");
+    }
+
+    #[test]
+    fn part2_example() {
+        assert_eq!(part2(EXAMPLE), "2858");
+    }
 }

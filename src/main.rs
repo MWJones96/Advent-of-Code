@@ -2,6 +2,12 @@ mod aoc2024;
 mod aoc2025;
 mod aoc2026;
 
+pub fn run(input: &str, parts: &[fn(&str) -> String]) {
+    for (i, part) in parts.iter().enumerate() {
+        println!("Part {}: {}", i + 1, part(input));
+    }
+}
+
 const YEARS: &[(&str, fn(u32), fn())] = &[
     ("2024", aoc2024::run_day, aoc2024::run_all),
     ("2025", aoc2025::run_day, aoc2025::run_all),

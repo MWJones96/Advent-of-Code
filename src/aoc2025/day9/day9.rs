@@ -2,7 +2,7 @@ use std::cmp::{max, min};
 use std::collections::HashMap;
 use std::u64;
 
-fn part1() {
+pub fn part1(input: &str) -> String {
     #[derive(Debug)]
     struct Dir {
         dist: u64,
@@ -10,8 +10,7 @@ fn part1() {
         y: u64,
     }
 
-    let _input = include_str!("input.txt");
-    let input: Vec<&str> = _input.split("\n").collect();
+    let input: Vec<&str> = input.split("\n").collect();
     let input: Vec<(u64, u64)> = input
         .iter()
         .map(|s| {
@@ -78,13 +77,10 @@ fn part1() {
     let nw_to_se = (nw.x.abs_diff(se.x) + 1) * (nw.y.abs_diff(se.y) + 1);
     let ne_to_sw = (ne.x.abs_diff(sw.x) + 1) * (ne.y.abs_diff(sw.y) + 1);
 
-    println!(
-        "(Part 1) Largest rectangle area: {}",
-        max(nw_to_se, ne_to_sw)
-    );
+    max(nw_to_se, ne_to_sw).to_string()
 }
 
-fn part2() {
+pub fn part2(input: &str) -> String {
     fn flood_fill(start_x: u32, start_y: u32, grid: &mut HashMap<(u32, u32), char>) {
         let mut stack = Vec::new();
         stack.push((start_x, start_y));
@@ -142,8 +138,7 @@ fn part2() {
         (p1.0.abs_diff(p2.0) + 1) as u64 * (p1.1.abs_diff(p2.1) + 1) as u64
     }
 
-    let _input = include_str!("input.txt");
-    let input: Vec<&str> = _input.split("\n").collect();
+    let input: Vec<&str> = input.split("\n").collect();
     let input: Vec<(u32, u32)> = input
         .iter()
         .map(|s| {
@@ -228,12 +223,35 @@ fn part2() {
         }
     }
 
-    println!("(Part 2) Largest rectangle area: {}", max_area);
+    max_area.to_string()
 }
 
 pub fn day9() {
     println!("---- DAY 9 ----");
-    part1();
-    part2();
+    crate::run(include_str!("input.txt"), &[part1, part2]);
     println!("");
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const EXAMPLE: &str = "7,1
+11,1
+11,7
+9,7
+9,5
+2,5
+2,3
+7,3";
+
+    #[test]
+    fn part1_example() {
+        assert_eq!(part1(EXAMPLE), "50");
+    }
+
+    #[test]
+    fn part2_example() {
+        assert_eq!(part2(EXAMPLE), "24");
+    }
 }

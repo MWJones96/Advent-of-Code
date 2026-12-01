@@ -1,6 +1,6 @@
 use std::collections::{HashMap, HashSet};
 
-fn part1() {
+pub fn part1(input: &str) -> String {
     fn dfs(line: &str, start: usize, options: &HashSet<&str>) -> bool {
         if start == line.len() {
             return true;
@@ -15,8 +15,6 @@ fn part1() {
         false
     }
 
-    let input = include_str!("input.txt");
-
     let lines = input.lines().collect::<Vec<&str>>();
     let mut options = lines[0]
         .split(",")
@@ -28,10 +26,10 @@ fn part1() {
             cnt += 1;
         }
     }
-    println!("(Part 1) Possible designs: {}", cnt);
+    cnt.to_string()
 }
 
-fn part2() {
+pub fn part2(input: &str) -> String {
     fn dfs<'a>(
         line: &'a str,
         start: usize,
@@ -55,7 +53,6 @@ fn part2() {
         sum
     }
 
-    let input = include_str!("input.txt");
     let lines = input.lines().collect::<Vec<&str>>();
     let mut options = lines[0]
         .split(",")
@@ -66,12 +63,38 @@ fn part2() {
     for line in &lines[2..] {
         cnt += dfs(line, 0, &options, &mut seen);
     }
-    println!("(Part 2) Sum of different design counts: {}", cnt);
+    cnt.to_string()
 }
 
 pub fn day19() {
     println!("---- DAY 19 ----");
-    part1();
-    part2();
+    crate::run(include_str!("input.txt"), &[part1, part2]);
     println!("");
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const EXAMPLE: &str = "r, wr, b, g, bwu, rb, gb, br
+
+brwrr
+bggr
+gbbr
+rrbgbr
+ubwu
+bwurrg
+brgr
+bbrgwb
+";
+
+    #[test]
+    fn part1_example() {
+        assert_eq!(part1(EXAMPLE), "6");
+    }
+
+    #[test]
+    fn part2_example() {
+        assert_eq!(part2(EXAMPLE), "16");
+    }
 }

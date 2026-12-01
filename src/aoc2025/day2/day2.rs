@@ -1,8 +1,8 @@
 use std::collections::HashSet;
 
-fn part1() {
+pub fn part1(input: &str) -> String {
     let mut sum: u64 = 0;
-    let input = include_str!("input.txt").split(",");
+    let input = input.split(",");
     for range in input {
         let (start, end) = range.split_once("-").unwrap();
         let start_u64;
@@ -50,10 +50,10 @@ fn part1() {
         }
     }
 
-    println!("(Part 1) Sum of invalid IDs: {}", sum);
+    sum.to_string()
 }
 
-fn part2() {
+pub fn part2(input: &str) -> String {
     fn factorise(n: u64) -> Vec<(u64, u64)> {
         let mut factors: Vec<(u64, u64)> = Vec::new();
         factors.push((1, n));
@@ -73,7 +73,7 @@ fn part2() {
 
     let mut set: HashSet<u64> = HashSet::new();
     let mut sum = 0;
-    let input = include_str!("input.txt").split(",");
+    let input = input.split(",");
     for range in input {
         let (start, end) = range.split_once("-").unwrap();
         let start_digits = start.len();
@@ -102,12 +102,28 @@ fn part2() {
         }
     }
 
-    println!("(Part 2) Sum of invalid IDs: {}", sum);
+    sum.to_string()
 }
 
 pub fn day2() {
     println!("---- DAY 2 ----");
-    part1();
-    part2();
-    println!();
+    crate::run(include_str!("input.txt"), &[part1, part2]);
+    println!("");
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const EXAMPLE: &str = "11-22,95-115,998-1012,1188511880-1188511890,222220-222224,1698522-1698528,446443-446449,38593856-38593862,565653-565659,824824821-824824827,2121212118-2121212124";
+
+    #[test]
+    fn part1_example() {
+        assert_eq!(part1(EXAMPLE), "1227775554");
+    }
+
+    #[test]
+    fn part2_example() {
+        assert_eq!(part2(EXAMPLE), "4174379265");
+    }
 }

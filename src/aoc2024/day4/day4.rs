@@ -1,4 +1,4 @@
-fn part1() {
+pub fn part1(input: &str) -> String {
     fn dfs(
         grid: &Vec<Vec<char>>,
         word: &str,
@@ -29,7 +29,6 @@ fn part1() {
         return 0;
     }
 
-    let input = include_str!("input.txt");
     let word = "XMAS";
     let mut sum = 0;
     let mut grid: Vec<Vec<char>> = vec![];
@@ -48,11 +47,10 @@ fn part1() {
                 + dfs(&grid, word, 0, (row as isize, col as isize), (-1, 1))
         }
     }
-    println!("(Part 1) 'XMAS' appearances in wordsearch: {}", sum);
+    sum.to_string()
 }
 
-fn part2() {
-    let input = include_str!("input.txt");
+pub fn part2(input: &str) -> String {
     let mut grid: Vec<Vec<char>> = vec![];
     let mut sum = 0;
     for line in input.lines() {
@@ -77,12 +75,37 @@ fn part2() {
             }
         }
     }
-    println!("(Part 2) Appearances of 'X-MAS' in wordsearch: {}", sum);
+    sum.to_string()
 }
 
 pub fn day4() {
     println!("---- DAY 4 ----");
-    part1();
-    part2();
+    crate::run(include_str!("input.txt"), &[part1, part2]);
     println!("");
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const EXAMPLE: &str = "MMMSXXMASM
+MSAMXMSMSA
+AMXSXMAAMM
+MSAMASMSMX
+XMASAMXAMM
+XXAMMXXAMA
+SMSMSASXSS
+SAXAMASAAA
+MAMMMXMMMM
+MXMXAXMASX";
+
+    #[test]
+    fn part1_example() {
+        assert_eq!(part1(EXAMPLE), "18");
+    }
+
+    #[test]
+    fn part2_example() {
+        assert_eq!(part2(EXAMPLE), "9");
+    }
 }

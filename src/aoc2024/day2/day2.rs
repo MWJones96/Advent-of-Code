@@ -37,8 +37,7 @@ fn is_valid_report(report: &Vec<u32>, skips: i32, prev: u32, idx: usize, dir: Di
     return res;
 }
 
-fn part1() {
-    let input = include_str!("input.txt");
+pub fn part1(input: &str) -> String {
     let mut safe = 0;
 
     for line in input.lines() {
@@ -50,11 +49,10 @@ fn part1() {
             safe += 1;
         }
     }
-    println!("(Part 1) Number of safe reports: {}", safe);
+    safe.to_string()
 }
 
-fn part2() {
-    let input = include_str!("input.txt");
+pub fn part2(input: &str) -> String {
     let mut safe = 0;
     for line in input.lines() {
         let report: Vec<_> = line.split(" ").collect();
@@ -65,12 +63,33 @@ fn part2() {
             safe += 1;
         }
     }
-    println!("(Part 2) Number of safe reports: {}", safe);
+    safe.to_string()
 }
 
 pub fn day2() {
     println!("---- DAY 2 ----");
-    part1();
-    part2();
+    crate::run(include_str!("input.txt"), &[part1, part2]);
     println!("");
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const EXAMPLE: &str = "7 6 4 2 1
+1 2 7 8 9
+9 7 6 2 1
+1 3 2 4 5
+8 6 4 4 1
+1 3 6 7 9";
+
+    #[test]
+    fn part1_example() {
+        assert_eq!(part1(EXAMPLE), "2");
+    }
+
+    #[test]
+    fn part2_example() {
+        assert_eq!(part2(EXAMPLE), "4");
+    }
 }

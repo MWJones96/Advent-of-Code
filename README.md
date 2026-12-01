@@ -4,7 +4,7 @@ Solutions to the [Advent of Code](https://adventofcode.com/) puzzles, written in
 
 ## Overview
 
-Each puzzle day lives in its own module with a `part1` and `part2` function. Puzzle input is embedded into the binary at compile time with `include_str!("input.txt")`, so the program needs no arguments beyond the year and, optionally, the day. Each part prints its result to standard output.
+Each puzzle day lives in its own module with `part1` and `part2` functions that take the puzzle input as a string and return the answer as a string, so any input can be passed in, including the examples in the tests. Each day's entry point embeds its `input.txt` at compile time with `include_str!` and hands it to the shared `run` function in `src/main.rs`, which prints `Part 1: <answer>` and `Part 2: <answer>`.
 
 Years currently in the crate: 2024, 2025 and 2026, the last scaffolded and ready for December.
 
@@ -15,7 +15,7 @@ Years currently in the crate: 2024, 2025 and 2026, the last scaffolded and ready
 | 2025 | 1 to 11 | Both parts solved. |
 | 2025 | 12 | Part 1 only. It prints a lower and upper bound on the answer, from area checks, rather than packing the shapes exactly. |
 | 2024 | 1 to 20 | Both parts solved. |
-| 2024 | 21 to 25 | Stubs that print "not implemented yet". |
+| 2024 | 21 to 25 | Stubs that return "not implemented yet". |
 | 2026 | 1 to 12 | Stubs ready for the 2026 event. |
 
 Some solutions use external crates: Z3 (through the `z3` crate) solves the integer systems in 2024 day 13 and 2025 day 10, and `ordered-float` is used in 2025 day 8.
@@ -59,21 +59,28 @@ cargo run --release -- 2024 15    # 2024 day 15
 
 Running with no arguments prints the usage text.
 
+## Tests
+
+Solved days have unit tests in `dayN.rs` that check each part against the examples from the puzzle text, held inline as string constants. Where the example uses a different parameter from the real puzzle (a smaller grid, fewer steps), the logic sits in a helper that takes the parameter, and `part1`/`part2` call it with the real value.
+
+```sh
+cargo test                   # everything
+cargo test aoc2024::day14    # one day
+```
+
 ## Project structure
 
 ```
 src/
-├── main.rs            # argument parsing; YEARS lists each year's run_day / run_all
+├── main.rs            # argument parsing, the shared run function; YEARS lists each year's run_day / run_all
 ├── aoc2024/
 │   ├── mod.rs         # run_day / run_all for 2024 (days 1-25)
 │   └── dayN/
-│       ├── dayN.rs    # part1, part2 and the dayN entry point
+│       ├── dayN.rs    # part1, part2, the dayN entry point and example tests
 │       └── input.txt  # puzzle input, embedded at compile time
 ├── aoc2025/           # days 1-12, same layout
 └── aoc2026/           # days 1-12, same layout
 ```
-
-Some day directories also contain `test_input.txt` files with smaller sample inputs; the code does not load them.
 
 ## Adding a year
 
@@ -86,7 +93,6 @@ Advent of Code has 12 puzzles a year from 2025 onwards, so `aoc2026` has days 1 
 
 - 2024 days 21 to 25 and all of 2026 are placeholders.
 - 2025 day 12 reports a range rather than a single answer, and has no part 2.
-- There are no automated tests; solutions are checked by running them.
 - `Cargo.toml` declares `clipboard` and `sound` features, but no code uses them yet.
 
 ## Acknowledgements
