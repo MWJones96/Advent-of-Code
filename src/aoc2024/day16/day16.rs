@@ -249,7 +249,7 @@ pub fn part2(input: &str) -> String {
 }
 
 pub fn day16() {
-    println!("---- DAY 16 ----");
+    println!("---- 2024 DAY 16 ----");
     crate::run(include_str!("input.txt"), &[part1, part2]);
     println!("");
 }

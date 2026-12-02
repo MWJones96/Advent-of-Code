@@ -109,7 +109,7 @@ fn solve2(input: &str, threshold: i64) -> String {
 }
 
 pub fn day20() {
-    println!("---- DAY 20 ----");
+    println!("---- 2024 DAY 20 ----");
     crate::run(include_str!("input.txt"), &[part1, part2]);
     println!("");
 }
